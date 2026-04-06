@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  localstack:
+    image: localstack/localstack:2.2.0
+    container_name: localstack
+    environment:
+      - SERVICES=lambda,sqs,dynamodb,s3,apigateway,cloudwatch
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+      - LAMBDA_EXECUTOR=docker-reuse
+    ports:
+      - "4566:4566"
+      - "4571:4571"
+    volumes:
+      - "./localstack-data:/tmp/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+
+  terraform:
+    build: .
+    container_name: terraform
+    depends_on:
+      - localstack
+    volumes:
+      - .:/workspace
+    tty: true

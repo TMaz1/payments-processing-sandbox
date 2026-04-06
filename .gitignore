@@ -1,0 +1,24 @@
+# Terraform Files
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tfplan
+
+# Ignore any sensitive variables files
+/environments/local.tfvars
+/environments/prod.tfvars
+
+# Localstack Data (localstack's volumes should not be committed)
+localstack-data/
+
+.vscode/
+.idea/
+
+# OS-generated files (macOS, Linux, etc.)
+.DS_Store
+Thumbs.db
+
+*.bak
+*.swp
+*.swo
